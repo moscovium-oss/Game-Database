@@ -1,5 +1,5 @@
 from game import Game
-
+import csv
 
 class GameDataBase:
     def __init__(self):
@@ -38,3 +38,11 @@ class GameDataBase:
         for game in self.games.values():
             game.display_info()
             print()
+    
+    # Reads the CSV file and converts each row into a dictionary using the column names as keys.
+    def load_csv(self, filepath):
+        with open(filepath, "r", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            
+            for row in reader:
+                print(row["Name"])
