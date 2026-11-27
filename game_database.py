@@ -1,6 +1,7 @@
 from game import Game
 import csv
 
+
 class GameDataBase:
     def __init__(self):
         self.games = {}
@@ -38,11 +39,26 @@ class GameDataBase:
         for game in self.games.values():
             game.display_info()
             print()
-    
+
     # Reads the CSV file and converts each row into a dictionary using the column names as keys.
     def load_csv(self, filepath):
         with open(filepath, "r", encoding="utf-8") as file:
             reader = csv.DictReader(file)
-            
+
+            # Get the headers at the top and copy the matching key
             for row in reader:
-                print(row["Name"])
+                # If the year of a game has N/A (which some do) convert to value none
+                if row["Year"] == "N/A":
+                    year = None
+                else:
+                    year = int(float(row["Year"]))
+
+                game = Game(
+                    row["Name"],
+                    row["Platform"],
+                    year,
+                    row["Genre"],
+                    row["Publisher"],
+                )
+                # This will add it to our hash table
+                self.add_game(game)
