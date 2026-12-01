@@ -14,3 +14,13 @@ class Game:
         print(self.year)
         print(self.genre)
         print(self.publisher)
+
+    # Reusable method to convert to dictionary
+    def convert_to_dict(self):
+        return {
+            "name": self.name,
+            "platform": self.platform,
+            "year": self.year,
+            "genre": self.genre,
+            "publisher": self.publisher,
+        }

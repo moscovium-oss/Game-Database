@@ -77,13 +77,13 @@ class UserLibrary:
                 # Prevention for data merging
                 self.owned_games.clear()
                 self.favorites.clear()
-                
+
                 for game in data["owned_games"]:
                     key = tuple(game)
                     self.add_owned_game(key[0], key[1])
-                    
+
                 for favgame in data["favorites"]:
                     key = tuple(favgame)
                     self.add_favorite_game(key[0], key[1])
         except FileNotFoundError:
-                print("New library detected")
+            print("New library detected")

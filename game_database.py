@@ -1,5 +1,6 @@
 from game import Game
 import csv
+import json
 
 
 class GameDataBase:
@@ -63,24 +64,36 @@ class GameDataBase:
                 )
                 # This will add it to our hash table
                 self.add_game(game)
-    
-    def add_custom_game(self, game): # Add a custom game. Avg time complexity: O(1)
+
+    def add_custom_game(self, game):  # Add a custom game. Avg time complexity: O(1)
         key = (game.name, game.platform)
-        
+
         if key in self.games:
             print("Error: Game already exists")
-        
+
         else:
             self.add_game(game)
-            self.custom_games[key]= game
-    
-    # Delete a custom game. First checks if it exists on the base games list. Time complexity: O(1)
+            self.custom_games[key] = game
+
+    # Delete a custom game. First checks if it exists in custom_games. Time complexity: O(1)
     def delete_custom_game(self, name, platform):
         key = (name, platform)
-        
+
         if key not in self.custom_games:
             print("Error: Game does not exist or is not a custom game")
-        
+            return False
+
         else:
-            del self.delete_game(name, platform)
+            self.delete_game(name, platform)
             del self.custom_games[key]
+            return True
+
+    def save_custom_games(self, filepath):
+        data = []
+
+        for game in self.custom_games.values():
+            game_dict = game.convert_to_dict()
+            data.append(game_dict)
+
+        with open(filepath, "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4)
