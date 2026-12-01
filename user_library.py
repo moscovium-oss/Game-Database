@@ -1,4 +1,6 @@
 import json
+
+
 class UserLibrary:
     # Using a set instead of a dictionary. It's useful because it stores unique elements and supports average O(1) membership checks, insertion, and removal (also can't have duplicates).
     def __init__(self, database):
@@ -48,6 +50,7 @@ class UserLibrary:
             if game is not None:
                 game.display_info()
                 print()
+
     # Same thing as display user library but it goes through all favorites. Time complexity: O(n)
     def display_favorites(self):
         for name, platform in self.favorites:
@@ -56,9 +59,25 @@ class UserLibrary:
             if game is not None:
                 game.display_info()
                 print()
+
+    # Save the user's library in a JSON as an array
     def save_library(self, filepath):
         data = {
             "owned_games": list(self.owned_games),
-            "favorites": list(self.favorites)
+            "favorites": list(self.favorites),
         }
-        
+        with open(filepath, "w", encoding="utf-8") as file:
+            json.dump(data, file)
+
+    # Load the user's library from the JSON
+    def load_library(self, filepath):
+        with open(filepath, "r", encoding="utf-8") as file:
+            data = json.load(file)
+            
+            for game in data["owned_games"]:
+                key = tuple(game)
+                self.add_owned_game(key[0], key[1])
+            
+            for favgame in data["favorites"]:
+                key = tuple(favgame)
+                self.add_favorite_game(key[0], key[1])
