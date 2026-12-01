@@ -5,6 +5,7 @@ import csv
 class GameDataBase:
     def __init__(self):
         self.games = {}
+        self.custom_games = {}
 
     # Add game method (insert operation)
     # Time complexity: O(1)
@@ -62,3 +63,24 @@ class GameDataBase:
                 )
                 # This will add it to our hash table
                 self.add_game(game)
+    
+    def add_custom_game(self, game): # Add a custom game. Avg time complexity: O(1)
+        key = (game.name, game.platform)
+        
+        if key in self.games:
+            print("Error: Game already exists")
+        
+        else:
+            self.add_game(game)
+            self.custom_games[key]= game
+    
+    # Delete a custom game. First checks if it exists on the base games list. Time complexity: O(1)
+    def delete_custom_game(self, name, platform):
+        key = (name, platform)
+        
+        if key not in self.custom_games:
+            print("Error: Game does not exist or is not a custom game")
+        
+        else:
+            del self.delete_game(name, platform)
+            del self.custom_games[key]

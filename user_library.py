@@ -71,13 +71,19 @@ class UserLibrary:
 
     # Load the user's library from the JSON
     def load_library(self, filepath):
-        with open(filepath, "r", encoding="utf-8") as file:
-            data = json.load(file)
-            
-            for game in data["owned_games"]:
-                key = tuple(game)
-                self.add_owned_game(key[0], key[1])
-            
-            for favgame in data["favorites"]:
-                key = tuple(favgame)
-                self.add_favorite_game(key[0], key[1])
+        try:
+            with open(filepath, "r", encoding="utf-8") as file:
+                data = json.load(file)
+                # Prevention for data merging
+                self.owned_games.clear()
+                self.favorites.clear()
+                
+                for game in data["owned_games"]:
+                    key = tuple(game)
+                    self.add_owned_game(key[0], key[1])
+                    
+                for favgame in data["favorites"]:
+                    key = tuple(favgame)
+                    self.add_favorite_game(key[0], key[1])
+        except FileNotFoundError:
+                print("New library detected")
