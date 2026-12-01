@@ -1,5 +1,6 @@
+import json
 class UserLibrary:
-    # Using a set instead of a dictionary. It's useful because it stores unique elements and supports average O(1) membership checks, insertion, and removal.
+    # Using a set instead of a dictionary. It's useful because it stores unique elements and supports average O(1) membership checks, insertion, and removal (also can't have duplicates).
     def __init__(self, database):
         self.database = database
         self.owned_games = set()
@@ -8,7 +9,12 @@ class UserLibrary:
     # Add an owned game to the set
     def add_owned_game(self, name, platform):
         key = (name, platform)
-        self.owned_games.add(key)
+        result = self.database.search_game(name, platform)
+
+        if result is None:
+            print("Error: Cannot add game that doesn't exist")
+        else:
+            self.owned_games.add(key)
 
     # Add a favorite game to the set
     def add_favorite_game(self, name, platform):
@@ -33,3 +39,26 @@ class UserLibrary:
             print("Error: Cannot remove favorite game that doesn't exist")
         else:
             self.favorites.remove(key)
+
+    # Needs to go through all. Time complexity: O(n)
+    def display_user_library(self):
+        for name, platform in self.owned_games:
+            game = self.database.search_game(name, platform)
+
+            if game is not None:
+                game.display_info()
+                print()
+    # Same thing as display user library but it goes through all favorites. Time complexity: O(n)
+    def display_favorites(self):
+        for name, platform in self.favorites:
+            game = self.database.search_game(name, platform)
+
+            if game is not None:
+                game.display_info()
+                print()
+    def save_library(self, filepath):
+        data = {
+            "owned_games": list(self.owned_games),
+            "favorites": list(self.favorites)
+        }
+        
