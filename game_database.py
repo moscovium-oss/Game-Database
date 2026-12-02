@@ -97,3 +97,21 @@ class GameDataBase:
 
         with open(filepath, "w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
+
+    def load_custom_games(self, filepath):
+        try:
+            with open(filepath, "r", encoding="utf-8") as file:
+                data = json.load(file)
+
+                for record in data:
+                    game = Game(
+                        record["name"],
+                        record["platform"],
+                        record["year"],
+                        record["genre"],
+                        record["publisher"]
+                    )
+                    self.add_custom_game(game)
+
+        except FileNotFoundError:
+            print("No custom games detected")

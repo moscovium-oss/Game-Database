@@ -1,0 +1,10 @@
+def main_startup():
+    print("================================")
+    print("VIDEO GAME DATABASE")
+    print("================================")
+    print("1. All Games")
+    print("2. My Library")
+    print("3. Favorites")
+    print("4. Settings")
+    print("5. Exit\n\n")
+    print("================================")
