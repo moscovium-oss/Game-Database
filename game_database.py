@@ -109,9 +109,37 @@ class GameDataBase:
                         record["platform"],
                         record["year"],
                         record["genre"],
-                        record["publisher"]
+                        record["publisher"],
                     )
                     self.add_custom_game(game)
 
         except FileNotFoundError:
             print("No custom games detected")
+
+    # Case-insensitive exact lookup for interactive input; O(n) fallback.
+    def find_exact(self, name, platform):
+        result = self.search_game(name, platform)
+        if result is not None:
+            return result
+        for game in self.games.values():
+            if (
+                game.name.casefold() == name.casefold()
+                and game.platform.casefold() == platform.casefold()
+            ):
+                return game
+        return None
+
+    # Partial title search: O(n), or O(k) for a personal collection of k keys.
+    def find_games(self, title="", platform="", keys=None):
+        source = (
+            self.games.values()
+            if keys is None
+            else (self.games.get(key) for key in keys)
+        )
+        return [
+            game
+            for game in source
+            if game is not None
+            and title.casefold() in game.name.casefold()
+            and (not platform or platform.casefold() == game.platform.casefold())
+        ]
