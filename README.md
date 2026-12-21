@@ -1,17 +1,91 @@
-# Context:
-Final project for ENGR 221. This project is supposed to be a game catalog organizer meant to help people like me who play video games track and organize their games in an all-in-one terminal-based application. There are thousands of games thanks to the Kaggle dataset that was used to make this, and other features too, like manually adding games, and more.
+# Game Database
 
-# Goal:
-The goal of this was to demonstrate the different types of data structures that I encountered and learned in my ENGR 221 class and how I applied them to this final project of mine. It also shows the significance of OOP (Object Oriented Programming) and how it can be useful to large projects in how you can do different types of operations and functions on certain objects within classes.
-## Running
-Extract the ZIP, open a terminal in FINAL PROJECT, and run `python main.py` (or `py main.py` on Windows). Python 3 is required; no third-party packages are needed. Paths are resolved relative to main.py.
+A terminal-based video game catalog and library management application developed in Python. The application allows users to browse, search, filter, and organize thousands of video games through a centralized interface.
+
+Originally developed as an ENGR 221 final project, this application demonstrates the practical implementation of data structures, algorithms, object-oriented programming, and persistent data storage.
 
 ## Features
-All Games supports partial title search, platform filtering, alphabetical pages, and custom records. Select a numbered result to manage ownership, favorites, or open a Wikipedia search. My Library and Favorites offer browsing and searching. Settings remembers the startup view. Changes are saved automatically in data/*.json; the original CSV is preserved. The supplied sample library and custom game are retained.
 
-## Data structures
-The main catalog and custom records use dictionaries keyed by (name, platform); exact lookup, insertion and deletion are average O(1). Owned and favorite keys use sets. Partial search scans records in O(n); alphabetical sorting is O(n log n) worst case. Browsing builds a list of results. Storage is O(n) for the catalog plus user collections.
+- Browse thousands of video games.
+- Search games by partial title.
+- Filter games by platform.
+- Browse alphabetically with pagination.
+- Manually add custom game records.
+- Manage game ownership and personal libraries.
+- Add and remove favorite games.
+- Access Wikipedia searches for individual games.
+- Customize startup preferences.
+- Automatically save user data between sessions.
 
-Dataset: Gregory Smith, Video Game Sales, Kaggle: https://www.kaggle.com/datasets/gregorut/videogamesales
+## Technologies and Technical Concepts
 
-Limitations: historical dataset, Wikipedia search links are not verified article matches, no GUI. JSON files are local to this installation. Back up your data files before editing them manually.
+- Python 3
+- Object-oriented programming (OOP)
+- Dictionaries and hash-based lookups
+- Sets and lists
+- Searching and sorting algorithms
+- JSON data persistence
+- CSV data processing
+- Terminal-based user interfaces
+- Git version control
+
+## Data Structures and Complexity
+
+| Operation | Time Complexity |
+|---|---|
+| Exact game lookup | O(1) average |
+| Game insertion | O(1) average |
+| Game deletion | O(1) average |
+| Partial title search | O(n) |
+| Alphabetical sorting | O(n log n) worst case |
+| Catalog storage | O(n) space |
+
+The main catalog and custom game records utilize dictionaries keyed by game name and platform. Sets are used to manage owned and favorite games, while lists support browsing and displaying search results.
+
+## Data Persistence
+
+User preferences, custom games, owned games, and favorites are automatically saved using local JSON files. The original CSV dataset remains unchanged.
+
+## Installation and Usage
+
+### Requirements
+
+- Python 3
+- Git (if cloning the repository)
+- No third-party Python packages required
+
+### Installation
+
+```bash
+git clone https://github.com/moscovium-oss/Game-Database.git
+cd Game-Database
+```
+
+### Running the Application
+
+```bash
+python main.py
+```
+
+Alternatively, on Windows:
+
+```bash
+py main.py
+```
+
+## Dataset
+
+The application utilizes the Video Game Sales dataset provided by Gregory Smith on Kaggle.
+
+[Video Game Sales Dataset](https://www.kaggle.com/datasets/gregorut/videogamesales)
+
+## Limitations
+
+- The supplied dataset contains historical video game records.
+- Wikipedia search links are not verified article matches.
+- The application currently uses a terminal-based interface rather than a graphical user interface.
+- User data is stored locally.
+
+## Project Background
+
+Developed as a final project for ENGR 221 to demonstrate the practical application of data structures, algorithmic complexity, and object-oriented software design in a functional application.
