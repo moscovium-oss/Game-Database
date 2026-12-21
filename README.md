@@ -89,3 +89,9 @@ The application utilizes the Video Game Sales dataset provided by Gregory Smith 
 ## Project Background
 
 Developed as a final project for ENGR 221 to demonstrate the practical application of data structures, algorithmic complexity, and object-oriented software design in a functional application.
+
+## Video Demonstration:
+
+
+https://github.com/user-attachments/assets/daaad76e-72d3-44fc-b132-529a700c5079
+
