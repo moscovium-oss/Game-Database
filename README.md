@@ -4,6 +4,10 @@ A terminal-based video game catalog and library management application developed
 
 Originally developed as an ENGR 221 final project, this application demonstrates the practical implementation of data structures, algorithms, object-oriented programming, and persistent data storage.
 
+## Video Demonstration:
+
+
+https://github.com/user-attachments/assets/daaad76e-72d3-44fc-b132-529a700c5079
 ## Features
 
 - Browse thousands of video games.
@@ -89,9 +93,3 @@ The application utilizes the Video Game Sales dataset provided by Gregory Smith 
 ## Project Background
 
 Developed as a final project for ENGR 221 to demonstrate the practical application of data structures, algorithmic complexity, and object-oriented software design in a functional application.
-
-## Video Demonstration:
-
-
-https://github.com/user-attachments/assets/daaad76e-72d3-44fc-b132-529a700c5079
-
